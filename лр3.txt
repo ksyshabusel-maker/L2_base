@@ -1,0 +1,233 @@
+function cache(func) {
+   const memo = new Map(); 
+
+  return function(...args) {
+    const key = JSON.stringify(args);
+
+    if (memo.has(key)) {
+      return memo.get(key);
+    } else {
+      const result = func.apply(this, args);
+      memo.set(key, result);
+      return result;
+    }
+  };
+}
+задание 2
+Array.prototype.square = function() {
+    return this.map(x => x ** 2);
+};
+
+Array.prototype.cube = function() {
+    return this.map(x => x ** 3);
+};
+
+Array.prototype.sum = function() {
+    return this.reduce((acc, x) => acc + x, 0);
+};
+
+Array.prototype.average = function() {
+    return this.length === 0 ? NaN : this.sum() / this.length;
+};
+
+Array.prototype.even = function() {
+    return this.filter(x => x % 2 === 0);
+};
+
+Array.prototype.odd = function() {
+    return this.filter(x => x % 2 !== 0);
+};
+заадние 3
+function howManyTimes(time1, time2) {
+    let start = new Date(time1);
+    let end = new Date(time2);
+    let count = 0;
+
+    while (start < end) {
+        let hours = start.getHours() % 12 || 12;
+        let minutes = start.getMinutes();
+        
+        if (minutes === 0 && start.getSeconds() === 0) {
+            count += 1; 
+            hours--;
+            count += Math.min(hours, Math.floor((end - start - 1000) / 1000));
+        }
+        else if (minutes === 30 && start.getSeconds() === 0) {
+            count += 1;
+        }
+
+        start.setSeconds(start.getSeconds() + 1);
+    }
+
+    return count;
+}
+
+задание 4 
+function isCircleSorted( arr ){
+  let countDrops = 0;
+  const n = arr.length;
+
+  for (let i = 0; i < n; i++) {
+    let next = arr[(i + 1) % n]; 
+     if (arr[i] > next) countDrops++;
+  }
+return countDrops <= 1;
+}
+задание 5
+function hexStringToRGB(hexString) {
+  hexString = hexString.replace(/^#/, '');
+  if (hexString.length !== 6) throw new Error("Invalid hex string");
+   const r = parseInt(hexString.substring(0, 2), 16);
+  const g = parseInt(hexString.substring(2, 4), 16);
+  const b = parseInt(hexString.substring(4, 6), 16);
+   return { r, g, b };
+}
+задание 6
+function longest(arr, n) {
+const indexed = arr.map((str, idx) => ({ str, len: str.length, idx }));
+  indexed.sort((a, b) => b.len - a.len || a.idx - b.idx);
+    return indexed[n - 1].str;
+}
+задание 7
+function domainName(url){
+   url = url.replace(/^(https?:\/\/)?(www\.)?/, '');
+   url = url.split('/')[0];
+   return url.split('.')[0];
+}
+
+задание 8
+function bingo(ticket, win){
+let miniWins = 0; 
+
+  for (const [str, num] of ticket) {
+     if ([...str].some(char => char.charCodeAt(0) === num)) {
+      miniWins++;
+    }
+  }
+
+  return miniWins >= win ? "Winner!" : "Loser!";
+} задние 9
+function solution(str){
+    const result = [];
+  for (let i = 0; i < str.length; i += 2) {
+    let pair = str[i] + (str[i + 1] || '_');
+     result.push(pair);
+  }
+  return result;
+}
+задание  10
+function expandedForm(num) {
+   const str = num.toString();
+  const result = [];
+
+  for (let i = 0; i < str.length; i++) {
+    const digit = str[i];
+    if (digit !== '0') {
+       result.push(digit + '0'.repeat(str.length - i - 1));
+    }
+  }
+   return result.join(' + ');
+}
+задание 11
+function wave(str){
+    const result = [];
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === ' ') continue;
+      const waved = str.slice(0, i) + str[i].toUpperCase() + str.slice(i + 1);
+    result.push(waved);
+  }
+   return result;
+}
+задание 12
+function toWeirdCase(string){
+return string
+    .split(' ')
+   .map(word =>
+      word
+        .split('')
+        .map((char, idx) => idx % 2 === 0 ? char.toUpperCase() : char.toLowerCase())
+        .join('')
+    )
+    .join(' ');
+
+}
+задание 13
+function primeFactors(n){
+    let result = '';
+  let count;
+  for (let i = 2; i * i <= n; i++) {
+    count = 0;
+    while (n % i === 0) {
+      n = n / i;
+      count++;
+    }
+    if (count > 0) {
+      result += `(${i}${count > 1 ? '**' + count : ''})`;
+    }
+  }
+  if (n > 1) {
+    result += `(${n})`;
+  }
+  return result;
+}
+задание 14
+function findMissing(list) {  
+   const step = (list[list.length - 1] - list[0]) / list.length;
+   for (let i = 0; i < list.length - 1; i++) {
+    if (list[i + 1] - list[i] !== step) {
+      return list[i] + step;
+}
+   }
+}
+задание 15
+unction whatCentury(year)
+{
+   const y = parseInt(year, 10);
+   const century = Math.floor((y - 1) / 100) + 1;
+   const lastTwo = century % 100;
+  let suffix = 'th';
+  if (lastTwo < 11 || lastTwo > 13) {
+    const lastDigit = century % 10;
+    if (lastDigit === 1) suffix = 'st';
+    else if (lastDigit === 2) suffix = 'nd';
+    else if (lastDigit === 3) suffix = 'rd';
+  }
+    return century + suffix;
+}
+задани 16
+function ipv4Parser(ip, mask){
+  const ipOctets = ip.split('.').map(Number);
+  const maskOctets = mask.split('.').map(Number);
+
+  const network = [];
+  const host = [];
+
+  for (let i = 0; i < 4; i++) {
+     network[i] = ipOctets[i] & maskOctets[i];
+     host[i] = ipOctets[i] ^ network[i]; 
+  }``
+   return [
+    network.join('.'), 
+    host.join('.')
+  ];
+}
+задание 17
+function hasTwoCubeSums(n) {
+let count=0;
+  const limit = Math.floor(Math.cbrt(n));
+  for(let a=1;a<=limit;a++){
+    for(let b=a+1;b<=limit;b++){
+    const s=a*a*a + b*b*b;
+    if(s==n){
+      count++;
+      if(count>=2)
+        return true;
+      
+    }
+    else if(s>n){
+      break;
+      }
+    }
+  }
+  return false;
+}
